@@ -5,7 +5,7 @@ copy of your save, so nothing you do here touches your game.
 
 ## Use it online
 
-Open **https://USERNAME.github.io/REPOSITORY/** - nothing to install.
+Open **https://egizz983.github.io/BubbaSimulatorIdleon/** - nothing to install.
 
 ## Or run it on your PC
 
