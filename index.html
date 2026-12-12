@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bubba Simulator</title>
+    <link rel="stylesheet" href="src/ui/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Bubba Simulator</h1>
+    </header>
+    <section id="load">
+      <textarea id="savetext" rows="3" spellcheck="false" placeholder="Paste your save data here"></textarea>
+      <div class="loadrow">
+        <button id="loadbtn" type="button">Load</button>
+        <span class="companion" role="group" aria-label="Companion 51">
+          <span class="lbl" title="Companion 51 is held by the server, not the save, so it is set here">Companion 51</span>
+          <button type="button" class="comp" data-comp="none" aria-pressed="false" title="Don't have Companion 51">
+            <span class="ic"></span><span class="tx">Don't have</span>
+          </button>
+          <button type="button" class="comp" data-comp="owned" aria-pressed="false" title="Have Companion 51: 3x Bubba bonuses">
+            <span class="ic"></span><span class="tx">Have · 3x</span>
+          </button>
+          <button type="button" class="comp" data-comp="levelled" aria-pressed="false" title="Have Companion 51+ (levelled): 5x Bubba bonuses">
+            <span class="ic"><b class="plus">+</b></span><span class="tx">Have+ · 5x</span>
+          </button>
+        </span>
+        <span class="skip" id="skipbox" hidden>
+          <input id="skipmin" type="number" min="1" step="1" value="60" aria-label="Minutes to skip">
+          <button id="skip" type="button" title="Let this many minutes pass, as the game catches up time away">Skip minutes</button>
+        </span>
+        <button id="hourly" type="button" hidden title="Run the game's hourly reset now: pats used back to at most 0, Dice Roll back to level 1, the hour starts over">Hourly reset</button>
+        <button id="restore" type="button" hidden title="Undo everything done here and go back to the save as loaded">Restore save</button>
+        <button id="forget" type="button" hidden>Forget save</button>
+      </div>
+      <span id="loaderr" class="warn" role="alert" hidden></span>
+    </section>
+    <section id="status" aria-live="polite"></section>
+    <main id="panel"></main>
+    <section id="details" aria-label="Bubba details"></section>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

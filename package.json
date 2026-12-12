@@ -1,0 +1,10 @@
+{
+  "name": "bubba-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plan a Megaflesh reset for Legends of Idleon's Bubba on a copy of your save.",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.js"
+  }
+}
