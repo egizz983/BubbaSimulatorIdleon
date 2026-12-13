@@ -75,29 +75,3 @@ time while you are away.
 The progress line shows how many runs are done and roughly how long is left.
 **Stop** ends the search early.
 
-## The soft cap at Megaflesh 22 ( Dec 2026 )
-
-Each Megaflesh costs 125 times the one before, and late in a run your meat
-stops growing fast enough to keep up. These are typical times for a full run
-from a fresh reset:
-
-| Next Megaflesh | Typical run |
-| --- | --- |
-| 17 | about 4 days |
-| 18 | about 5 days |
-| 19 | about 10 days |
-| 20 | about 16 days |
-| 21 | about 6 weeks |
-| 22 | about a year |
-| 23 | not reachable: no run finished within 3,000 days |
-
-Megaflesh 22 is where the wall is. A few things change from 21 up:
-
-
-- **BruteForce is slow there.** Every visit of a run is played, and a run that
-  lasts a year has a lot of visits. One run at Megaflesh 22 takes 20 to 40
-  seconds, so a Normal search can take around 15 minutes. Use **Quick** and
-  hourly check-ins.
-- **Runs are capped at 2,000 days.** A plan that cannot finish by then counts
-  as unfinished, and a plan that is clearly losing is stopped early. That is
-  why Megaflesh 23 shows no result.
