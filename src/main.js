@@ -6,6 +6,7 @@ import { detailParts } from "./ui/details.js";
 import { artParts, animateSeal, squashSeal, phaseBubble, ART_STAGE } from "./ui/artPanel.js";
 import { pat, clickAttribute, buy, chooseGift, decayStep, decayTickRuns, DECAY_STEPS, DECAY_STEP_MS, secondTick, madeStep, clockRefill, skipTime, MADE_STEPS, MADE_STEP_MS } from "./sim/actions.js";
 import { loadSave, companionValue } from "./load/save.js";
+import { setupBestRun } from "./ui/bestRun.js";
 
 function openPanel(b) {
   if (b[1][0] == 0 && b[0][0] == 0) b[0][0] = 1;
@@ -86,6 +87,7 @@ function render() {
   $("#restore").hidden = !sim.loaded;
   $("#hourly").hidden = !sim.loaded;
   $("#skipbox").hidden = !sim.loaded;
+  $("#bestrun").hidden = !sim.loaded;
 }
 
 function ago(sec) {
@@ -212,6 +214,8 @@ $("#forget").addEventListener("click", () => {
   sim.view = { selected: -1, mega: -1 };
   render();
 });
+
+setupBestRun($("#bestrun"), () => ({ bubba: sim.model.bubba.map((a) => a.slice()), ext: { ...sim.model.ext } }));
 
 const within = (p, x0, x1, y0, y1) => p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1;
 

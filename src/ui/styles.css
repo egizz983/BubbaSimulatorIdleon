@@ -182,6 +182,11 @@ svg.hex .value { fill: rgb(255 189 59 / 0.5); stroke: rgb(255 248 148); stroke-w
   padding: 4px 12px; font: inherit; cursor: pointer;
 }
 #load button:hover { background: #4a3a2b; }
+#bestrun button {
+  background: #3a2e23; color: inherit; border: 1px solid #6b5640; border-radius: 4px;
+  padding: 4px 12px; font: inherit; cursor: pointer;
+}
+#bestrun button:hover { background: #4a3a2b; }
 #load .skip { display: flex; gap: 6px; align-items: center; }
 #load .skip[hidden] { display: none; }
 #load .skip input {
@@ -246,3 +251,28 @@ svg.hex .value { fill: rgb(255 189 59 / 0.5); stroke: rgb(255 248 148); stroke-w
 
 #panel { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .stage.art .bobber { position: absolute; left: 0; top: 0; animation: bob linear infinite; animation-timing-function: step-end; }
+
+#bestrun { margin-top: 16px; max-width: 1890px; }
+#bestrun h2 { margin: 0 0 4px; font-size: 16px; color: var(--gold); }
+#bestrun .note { color: var(--dim); font-size: 12px; margin: 0 0 8px; }
+#bestrun .warn { color: var(--warn); }
+#bestrun .brow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+#bestrun .brow label { color: var(--dim); font-size: 12.5px; }
+#bestrun select,
+#bestrun input { background: #2a2119; color: var(--ink); border: 1px solid #6b5640; border-radius: 4px; padding: 3px 4px; font: inherit; }
+#bestrun input[type="number"] { width: 5em; }
+#bestrun .headline { font-size: 15px; margin: 4px 0 8px; }
+#bestrun .headline b { color: var(--gold); }
+#bestrun .brcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; }
+#bestrun .card { background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 10px 12px; }
+#bestrun h3 { margin: 0 0 6px; font-size: 14px; color: var(--gold); }
+#bestrun h3.sub3 { margin-top: 10px; }
+#bestrun ol { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.5; }
+#bestrun table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+#bestrun th { text-align: left; font-weight: 500; color: var(--dim); padding: 2px 10px 2px 0; white-space: nowrap; vertical-align: top; }
+#bestrun td { padding: 2px 6px 2px 0; vertical-align: top; }
+#bestrun td.note { font-size: 11.5px; }
+#bestrun .steplist { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; line-height: 1.55; max-height: 640px; overflow-y: auto; }
+#bestrun .steplist li.at { color: var(--gold); font-weight: 600; margin-top: 6px; }
+#bestrun .steplist li.st .k { color: var(--dim); display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; }
+#bestrun .steplist li.st b { color: var(--good); font-weight: 600; }

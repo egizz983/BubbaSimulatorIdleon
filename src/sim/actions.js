@@ -134,6 +134,13 @@ function megafleshReset(m) {
   for (let k = 0; k < 5; k++) B[5][k] = 0;
 }
 
+export function freshRun(m) {
+  megafleshReset(m);
+  m.bubba[0][13] = 0;
+  m.bubba[0][14] = 0;
+  m.hourRefilled = false;
+}
+
 function openGift(m) {
   const B = m.bubba;
   const has = (g) => B[0][2] == g || B[0][3] == g;
