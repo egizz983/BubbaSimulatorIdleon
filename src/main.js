@@ -3,7 +3,7 @@ import { createBubba, EXTERNAL } from "./sim/bubba.js";
 import { renderPanel, STAGE } from "./ui/panel.js";
 import { loadArt } from "./ui/bitmap.js";
 import { detailParts } from "./ui/details.js";
-import { artParts, animateSeal, squashSeal, phaseBubble, ART_STAGE } from "./ui/artPanel.js";
+import { artParts, animateSeal, squashSeal, phaseBubble, giftAt, giftTip, ART_STAGE } from "./ui/artPanel.js";
 import { pat, clickAttribute, buy, chooseGift, decayStep, decayTickRuns, DECAY_STEPS, DECAY_STEP_MS, secondTick, madeStep, clockRefill, skipTime, MADE_STEPS, MADE_STEP_MS } from "./sim/actions.js";
 import { loadSave, companionValue } from "./load/save.js";
 import { setupBestRun } from "./ui/bestRun.js";
@@ -65,6 +65,8 @@ function renderPanelArt() {
     fit();
   }
   const changed = patch(stage, artParts(sim.model, sim.view));
+  const tip = stage.querySelector(".giftmeat .tip");
+  if (tip && tip.innerHTML !== giftTip()) tip.innerHTML = giftTip();
   if (changed.includes("pats")) phaseBubble(stage);
   if (changed.includes("seal")) {
     stopSeal();
@@ -190,14 +192,23 @@ $("#load .companion").addEventListener("click", (ev) => {
   sim.model.hourRefilled = refilled;
   render();
 });
+const hourClock = (m) => Number(m.bubba[0][13]) || 0;
+const refilledByClock = (m, before, t) => {
+  if (hourClock(m) < before + t) m.hourRefilled = false;
+};
+
 $("#skip").addEventListener("click", () => {
   const min = Number($("#skipmin").value);
   if (!(min > 0)) return;
-  skipTime(sim.model, Math.round(min * 60));
+  const before = hourClock(sim.model);
+  const t = Math.round(min * 60);
+  skipTime(sim.model, t);
+  refilledByClock(sim.model, before, t);
   render();
 });
 $("#hourly").addEventListener("click", () => {
   clockRefill(sim.model);
+  sim.model.hourRefilled = false;
   render();
 });
 $("#restore").addEventListener("click", () => {
@@ -255,7 +266,10 @@ function release(p) {
     return;
   }
   if (within(p, 237, 353, 11, 100) && m.stuff("T_FeatureUnlocked", 2) == 1) {
-    sim.view = { selected: -1, mega: v.mega, charisma: false };
+    const s = giftAt(m, p);
+    const open = v.gift >= 0;
+    const gift = s >= 0 ? (v.gift === s ? -1 : s) : open ? -1 : 0;
+    sim.view = { selected: -1, mega: v.mega, charisma: false, gift };
     return;
   }
   if (within(p, 8, 682, 11, 467)) {
@@ -354,7 +368,9 @@ function redrawSoon() {
 setInterval(() => {
   if (!decayTickRuns(sim.model)) return;
   const m = sim.model;
+  const before = hourClock(m);
   const rate = secondTick(m);
+  refilledByClock(m, before, 1);
   redrawSoon();
   for (let s = 0; s < MADE_STEPS; s++)
     setTimeout(() => {

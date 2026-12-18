@@ -149,6 +149,9 @@ svg.hex .value { fill: rgb(255 189 59 / 0.5); stroke: rgb(255 248 148); stroke-w
 .stage.art .hexfill { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .stage.art .hexfill polygon { fill: rgb(59 189 255 / 0.5); stroke: rgb(148 248 255); stroke-width: 1; }
 .stage.art .hit { position: absolute; cursor: help; }
+.stage.art .giftbox { position: absolute; box-sizing: border-box; background: #1b2341; border: 2px solid #2f5883; border-top-color: #306d9c; box-shadow: 0 0 0 1px #222c50; pointer-events: none; }
+.stage.art .hit.giftmeat .tip { display: none; position: absolute; right: 0; top: 26px; z-index: 20; padding: 8px 10px; background: #1d1712; color: #f1e6d0; border: 1px solid #6b5536; border-radius: 6px; font: 12px/1.45 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 4px 14px #0008; }
+.stage.art .hit.giftmeat:hover .tip { display: block; }
 .stage.art .hit.upg, .stage.art .hit[data-mf], .stage.art .hit.chart, .stage.art .hit.attr { cursor: pointer; }
 .stage.art .dim { opacity: 0.5; left: 0; top: 0; }
 .stage.art .seal { position: absolute; background-repeat: no-repeat; image-rendering: pixelated; transform-origin: center; }
@@ -274,5 +277,20 @@ svg.hex .value { fill: rgb(255 189 59 / 0.5); stroke: rgb(255 248 148); stroke-w
 #bestrun td.note { font-size: 11.5px; }
 #bestrun .steplist { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; line-height: 1.55; max-height: 640px; overflow-y: auto; }
 #bestrun .steplist li.at { color: var(--gold); font-weight: 600; margin-top: 6px; }
+#bestrun .brcard { margin-bottom: 12px; }
+#bestrun details summary { cursor: pointer; color: var(--gold); font-size: 13px; margin: 4px 0 6px; }
+#bestrun .advtab { width: auto; margin: 4px 0 6px; }
+#bestrun .advtab td, #bestrun .advtab th { padding: 3px 10px 3px 0; vertical-align: middle; }
+#bestrun .advtab input.tries { width: 16em; }
+#bestrun .advtab input.weight { width: 4.5em; }
+#bestrun code { color: var(--ink); }
+#bestrun #br-seq { width: min(100%, 52em); margin-bottom: 4px; }
+#bestrun .seqtimes { margin: 0 0 8px; font-size: 12.5px; }
+#bestrun .seqtimes b { color: var(--gold); font-weight: 500; }
+#bestrun:not([data-mode="order"]) .m-order,
+#bestrun:not([data-mode="ratio"]) .m-ratio,
+#bestrun:not([data-mode="sequence"]) .m-seq,
+#bestrun[data-mode="sequence"] .m-table { display: none; }
+#bestrun .steplist li.at .snap { display: block; color: var(--dim); font-weight: 400; font-size: 12px; }
 #bestrun .steplist li.st .k { color: var(--dim); display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; }
 #bestrun .steplist li.st b { color: var(--good); font-weight: 600; }

@@ -3,6 +3,7 @@ import { img, text, textWidth, wrap, art } from "./bitmap.js";
 import { amount, big, comma, multi, multiplierInfo, timer } from "./format.js";
 import { upgradeText } from "./panel.js";
 import { patsLeft } from "../sim/actions.js";
+import { giftPreview } from "../sim/giftPreview.js";
 
 export const ART_STAGE = { w: 965, h: 490 };
 
@@ -58,7 +59,24 @@ function charisma(m, view) {
   );
 }
 
-function gifts(m) {
+function giftBox(m, s) {
+  const g = num(B(m)[0][2 + s]);
+  const a = art().images[`BubbaGift${g - 1}.png`];
+  if (g < 1 || !a) return null;
+  if (B(m)[0][3] == 0) return { x: 251, y: 24, w: a.w, h: a.h };
+  const w = a.w * 0.65, h = a.h * 0.65;
+  return { x: 234 + 45 * s + (a.w - w) / 2, y: 13 + 21 * s + (a.h - h) / 2, w, h };
+}
+
+export function giftAt(m, p) {
+  for (let s = 1; s >= 0; s--) {
+    const r = giftBox(m, s);
+    if (r && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) return s;
+  }
+  return -1;
+}
+
+function gifts(m, view) {
   if (!m.stuff("T_FeatureUnlocked", 2) || B(m)[0][2] == 0) return "";
   let out = "";
   const two = B(m)[0][3] != 0;
@@ -66,11 +84,30 @@ function gifts(m) {
     const g = num(B(m)[0][2 + s]);
     if (g < 1) continue;
     const tip = `${SPELUNKY[39][g - 1]}`.replace(/_/g, " ");
+    const cls = view.gift === s ? "a mfsel" : "a";
     out += two
-      ? img(`BubbaGift${g - 1}.png`, 234 + 45 * s, 13 + 21 * s, { sx: 0.65, sy: 0.65, centered: true, title: tip })
-      : img(`BubbaGift${g - 1}.png`, 251, 24, { title: tip });
+      ? img(`BubbaGift${g - 1}.png`, 234 + 45 * s, 13 + 21 * s, { sx: 0.65, sy: 0.65, centered: true, title: tip, cls })
+      : img(`BubbaGift${g - 1}.png`, 251, 24, { title: tip, cls });
   }
-  return out + text(739, "H", 319, 22);
+  out += text(739, view.gift >= 0 ? "I" : "H", 319, 22);
+  return out + `<div class="hit chart" style="left:237px;top:11px;width:116px;height:89px"></div>`;
+}
+
+function giftInfo(m, s) {
+  const g = num(B(m)[0][2 + s]);
+  if (g < 1) return "";
+  const p = m.stuff("GiftPassiveBonus", g - 1, 0);
+  const t = String(SPELUNKY[40][g - 1])
+    .replace("_@_貴貯_@_", ";")
+    .replace("{", String(Math.floor(p)))
+    .replace("}", multiplierInfo(1 + p / 100).replace("#", ""));
+  const [a, b = ""] = t.split(";");
+  return (
+    text(739, "]]]]]", 28, 413) +
+    text(472, String(SPELUNKY[39][g - 1]), 345, 416, { align: "center" }) +
+    text(109, a, 345, 433, { align: "center" }) +
+    text(109, b, 345, 449, { align: "center" })
+  );
 }
 
 function dice(m) {
@@ -250,6 +287,7 @@ function charismaStrip(m) {
 
 function info(m, view) {
   if (view.charisma) return charismaStrip(m);
+  if (view.gift >= 0) return giftInfo(m, view.gift);
   if (view.selected >= 0) {
     const n = view.selected;
     const lv = m.stuff("RealLV", n);
@@ -313,6 +351,39 @@ function megaGrid(m, view) {
   return out;
 }
 
+let tipHtml = "";
+
+export const giftTip = () => tipHtml;
+
+const GIFT_TIP_BOX = `<div class="hit giftmeat" style="left:906px;top:206px;width:15px;height:18px"><div class="tip"></div></div>`;
+
+function giftMeat(m) {
+  tipHtml = "";
+  if (!m.stuff("T_FeatureUnlocked", 2) || num(B(m)[0][2]) < 1) return "";
+  const p = giftPreview(m);
+  const word = (n) => (n === 1 ? "Gift" : "Gifts");
+  let out = `<div class="giftbox" style="left:692px;top:205px;width:230px;height:56px"></div>`;
+  p.rows.forEach((r, i) => {
+    const y = 210 + 16 * i;
+    const t =
+      r.opened === 0
+        ? `${r.want}_${word(r.want)}:_can't_afford`
+        : `${r.want}_${word(r.want)}:_+${amount(r.meat)}${r.opened < r.want ? `_(only_${r.opened})` : ""}`;
+    out += text(109, t, 700, y);
+  });
+  const tip = [
+    p.emulsify ? `1. Joy emulsified, then ${p.pats} pats` : `1. ${p.pats} pats (no emulsify without the 5th Megaflesh)`,
+    p.emulsify ? "2. Hustle emulsified" : "2. -",
+    "3. Open Gift",
+    "",
+    "After gifts opened:",
+    ...p.rows.map((r) => `${r.want} ${word(r.want)}: ${r.net >= 0 ? "+" : "-"}${amount(Math.abs(r.net))} (cost ${amount(r.cost)})`),
+  ];
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  tipHtml = tip.map(esc).join("<br>");
+  return out + text(109, "?", 910, 208);
+}
+
 function meatBubble(m) {
   const meat = num(B(m)[0][0]);
   const t = 9999999 > meat ? comma(Math.ceil(meat)) : big(meat);
@@ -359,7 +430,7 @@ export function artParts(m, view) {
     ["bg", `<div class="world"></div>${img("BubbaBG.png", 0, 0)}`],
     ["happiness", happiness(m)],
     ["charisma", charisma(m, view)],
-    ["gifts", gifts(m)],
+    ["gifts", gifts(m, view)],
     ["dice", dice(m)],
     ["smoker", smoker(m)],
     ["coins", coins(m)],
@@ -367,6 +438,8 @@ export function artParts(m, view) {
     ["progress", progress(m)],
     ["info", info(m, view)],
     ["mega", megaGrid(m, view)],
+    ["giftmeat", giftMeat(m)],
+    ["gifttip", tipHtml ? GIFT_TIP_BOX : ""],
     ["meat", meatBubble(m)],
     ["bg2", img("BubbaBG2.png", 597, 429)],
     ["pats", patsBubble(m)],

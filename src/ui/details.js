@@ -105,6 +105,23 @@ function gifts(m) {
   return card("Gifts", rows);
 }
 
+function maxRoll(S) {
+  const n = S("Dice_Rolled");
+  const sides = S("Dice_MaxSides");
+  const best = S("Dice_Multi", Array(n).fill(sides), 99);
+  return row("Max roll multi", multi(best), `${n} dice all on ${sides}`);
+}
+
+function maxRollOdds(S) {
+  const n = S("Dice_Rolled");
+  const sides = S("Dice_MaxSides");
+  const L = S("Dice_Luck");
+  const e = Math.max(0.5, 1.4 - (L / (L + 200)) * 0.9);
+  const one = sides > 1 ? 1 - Math.pow((sides - 1) / sides, 1 / e) : 1;
+  const all = Math.pow(one, n);
+  return row("Max roll odds", all >= 1 ? "every roll" : `1 in ${amount(Math.round(1 / all))}`, `${pct(100 * one)} a die`);
+}
+
 function dice(m) {
   const S = m.stuff;
   const B = m.bubba;
@@ -115,6 +132,8 @@ function dice(m) {
     row("Meat multi", multi(S("Dice_Multi"))),
     row("Dice rolled", `${S("Dice_Rolled")}`),
     row("Sides", `${S("Dice_MaxSides")}`),
+    maxRoll(S),
+    maxRollOdds(S),
     row("Luck", amount(S("Dice_Luck")), "low rolls rarer"),
     row("Price resets in", t(3600 - num(B[0][13])), "Dice Roll"),
   ]);
