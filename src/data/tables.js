@@ -1,3 +1,5 @@
+export const SOURCE = {"client":"N-latest.js","bubbaUpgLine":633769,"spelunkyLine":633481,"extracted":"2026-12-12"};
+
 export const BUBBA_UPG = [
   {
     "name": "1st Slice",
@@ -333,4 +335,4 @@ export const SPELUNKY = {
   ]
 };
 
-export const OUTSIDE = {"minehead5":{"value":100},"sushiRoG39":{"value":100},"jellyRoG58":{"value":150},"menagerieBoost20":{"value":300},"arenaCrucReqs":{"value":[5,10,15,20,25,35,50,60,70,85,100,125,150,175,200,250]},"vault65":{"value":10},"vault89":{"value":1},"fountain2_18":{"value":2},"companion51":{"value":{"owned":2,"levelled":4,"text":"3x_bonuses_from_Orion,_Poppy,_and_Bubba_(and_all_future_Clickers)"}},"eventShopLetter58":{"value":"職"}};
+export const OUTSIDE = {"minehead5":{"value":100,"from":"Research[20][5] - Minehead BonusQTY 474393"},"sushiRoG39":{"value":100,"from":"Research[37][39] - SushiStuff RoG_BonusQTY 475795"},"jellyRoG58":{"value":150,"from":"Research[47][58] - JellyOperation RoG_BonusQTY 188703"},"menagerieBoost20":{"value":300,"from":"Research[58][20] - MenagerieStuff BoostQTY"},"arenaCrucReqs":{"value":[5,10,15,20,25,35,50,60,70,85,100,125,150,175,200,250],"from":"RANDOlist[115] - arenaCruc thresholds 156115"},"oreMunch4_2":{"value":15,"from":"OreMunch[4][2][3] - OreMunch UpgBonus 182097"},"vault65":{"value":10,"from":"UpgradeVault[65][5] - VaultUpgBonus 461014"},"vault89":{"value":1,"from":"UpgradeVault[89][5] - VaultUpgBonus 461014"},"fountain2_18":{"value":2,"from":"HoleFountUPG[2][18][6] - Fountain_BonTOT 467868"},"companion51":{"value":{"owned":2,"levelled":4,"text":"3x_bonuses_from_Orion,_Poppy,_and_Bubba_(and_all_future_Clickers)"},"from":"CompanionDB[51] [2] and [11] - Companions 451047"},"eventShopLetter58":{"value":"職","from":"Number2Letter[58] - Summoning EventShopOwned 461341"}};

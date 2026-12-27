@@ -1,6 +1,7 @@
 import { BUBBA_UPG, SPELUNKY } from "../data/tables.js";
 import { EXTERNAL } from "../sim/bubba.js";
 import { patsLeft, patsNow } from "../sim/actions.js";
+import { chanceAtLeast } from "../sim/diceOdds.js";
 import { amount, big, multi, multiplierInfo, timer, gameText } from "./format.js";
 
 const esc = (s) =>
@@ -122,6 +123,16 @@ function maxRollOdds(S) {
   return row("Max roll odds", all >= 1 ? "every roll" : `1 in ${amount(Math.round(1 / all))}`, `${pct(100 * one)} a die`);
 }
 
+function beatOdds(S, rolled) {
+  const keeps = S("MegafleshOwned", 4) == 1;
+  const label = keeps ? "Next roll replaces it" : "Next roll no worse";
+  if (!rolled) return row(label, "100%", "no roll yet");
+  const target = Math.round(S("Dice_Multi"));
+  const p = chanceAtLeast(S("Dice_Rolled"), S("Dice_MaxSides"), S("Dice_Luck"), target);
+  const shown = p >= 0.01 ? pct(100 * p) : p > 0 ? `1 in ${amount(Math.round(1 / p))}` : "never";
+  return row(label, shown, keeps ? "worse rolls are thrown away" : "a worse roll replaces it too");
+}
+
 function dice(m) {
   const S = m.stuff;
   const B = m.bubba;
@@ -134,6 +145,7 @@ function dice(m) {
     row("Sides", `${S("Dice_MaxSides")}`),
     maxRoll(S),
     maxRollOdds(S),
+    beatOdds(S, faces.length > 0),
     row("Luck", amount(S("Dice_Luck")), "low rolls rarer"),
     row("Price resets in", t(3600 - num(B[0][13])), "Dice Roll"),
   ]);
@@ -200,6 +212,7 @@ const SHOW = {
   petArenaCruc10: (v) => xs(1 + 2 * v),
   sushiRoG39: meatX,
   jellyRoG58: meatX,
+  oreMunch4_2: meatX,
   vault65: meatX,
   fountain2_18: meatX,
   minehead5: costX,

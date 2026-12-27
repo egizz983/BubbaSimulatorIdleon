@@ -9,6 +9,7 @@ export const EXTERNAL = {
   petArenaCruc10: { label: "Pet arena crucible bonus 10", used: "meat rate" },
   sushiRoG39: { label: "Sushi RoG bonus 39", used: "meat rate" },
   jellyRoG58: { label: "Jelly RoG bonus 58", used: "meat rate" },
+  oreMunch4_2: { label: "Ore Muncher: Molt Melt with Grilled Onions", used: "meat rate" },
   vault65: { label: "Vault upgrade 65", used: "meat rate" },
   fountain2_18: { label: "Fountain bonus 2/18", used: "meat rate" },
   minehead5: { label: "Minehead bonus 5", used: "upgrade cost" },
@@ -53,6 +54,7 @@ export function createBubba(bubba, ext = {}, rng = Math.random) {
           (1 + 2 * x("petArenaCruc10")) *
           (1 + x("sushiRoG39") / 100) *
           (1 + x("jellyRoG58") / 100) *
+          (1 + x("oreMunch4_2") / 100) *
           (1 + (stuff("MegafleshOwned", 0) * stuff("TotalQTYofLVs")) / 100) *
           (1 + stuff("GiftPassiveBonus", 0, 999) / 100) *
           stuff("SpareCoins_Multi") *
@@ -204,7 +206,7 @@ export function createBubba(bubba, ext = {}, rng = Math.random) {
       case "BubbaUnlocked":
         return ext.killsLeft50 == null ? null : 0 >= num(ext.killsLeft50) ? 1 : 0;
       default:
-        throw new Error(`Unknown formula "${e}"`);
+        throw new Error(`Bubbastuff: unknown "${e}"`);
     }
   }
 

@@ -74,6 +74,8 @@ export function outsideFromSave(save) {
 
   need("jellyRoG58", () => (num(R()[7][9]) > 58 ? OUTSIDE.jellyRoG58.value : 0), "Research");
 
+  need("oreMunch4_2", () => num(R()[20]?.[22]) * OUTSIDE.oreMunch4_2.value, "Research");
+
   need("vault65", () => {
     const v89 = num(U()[89]) * OUTSIDE.vault89.value;
     return num(U()[65]) * OUTSIDE.vault65.value * (1 + v89 / 100);
